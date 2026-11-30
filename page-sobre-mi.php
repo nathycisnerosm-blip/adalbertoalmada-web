@@ -1,0 +1,25 @@
+<?php
+if (!defined('ABSPATH')) exit;
+get_header();
+almada_page_head('Sobre mí', 'Abogado con ejercicio en la Ciudad Autónoma de Buenos Aires.', '<a href="' . almada_url('/') . '">Inicio</a> / Sobre mí');
+?>
+<section class="section"><div class="wrap about-grid">
+  <div class="about-mark reveal"><img src="<?php echo almada_img('monograma-blanco.png'); ?>" alt="" width="785" height="735"></div>
+  <div class="reveal">
+    <h2>Compromiso con quien necesita ser escuchado</h2>
+    <div class="entry-about">
+      <?php while (have_posts()) : the_post(); the_content(); endwhile; ?>
+    </div>
+    <ul class="checks">
+      <li>Derecho laboral y de la seguridad social</li>
+      <li>ART, accidentes de trabajo y enfermedades profesionales</li>
+      <li>Derecho de la salud y amparos</li>
+    </ul>
+    <div class="hero-actions" style="margin-top:0">
+      <a class="btn btn-navy" href="<?php echo almada_url('contacto/'); ?>">Contactarme</a>
+      <a class="btn btn-outline" href="<?php echo esc_url(ALMADA_LINKEDIN); ?>" target="_blank" rel="noopener"><?php echo almada_icon('in'); ?> Ver LinkedIn</a>
+    </div>
+  </div>
+</div></section>
+<?php almada_cta_band(); ?>
+<?php get_footer(); ?>
