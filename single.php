@@ -16,6 +16,7 @@ while (have_posts()) : the_post();
     <span><?php echo (int) $minutes; ?> min de lectura</span>
   </div>
 </div></section>
+<div class="wrap article-art"><img src="<?php echo almada_post_art(get_the_ID()); ?>" alt="" width="600" height="400"></div>
 <article class="article">
   <?php the_content(); ?>
 </article>

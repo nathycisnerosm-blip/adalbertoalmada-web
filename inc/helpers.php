@@ -72,12 +72,28 @@ function almada_cta_band($title = '¿Tenés una consulta sobre tu caso?', $text 
     <?php
 }
 
+function almada_post_art($post_id = null) {
+    $post_id = $post_id ? $post_id : get_the_ID();
+    if (has_post_thumbnail($post_id)) {
+        $u = get_the_post_thumbnail_url($post_id, 'large');
+        if ($u) return esc_url($u);
+    }
+    $file = 'balanza.svg';
+    $cats = get_the_category($post_id);
+    $slug = $cats ? $cats[0]->slug : '';
+    if (strpos($slug, 'art') === 0)              $file = 'art-casco.svg';
+    elseif (strpos($slug, 'enfermedad') === 0)   $file = 'art-documento.svg';
+    elseif (strpos($slug, 'salud') === 0)        $file = 'art-salud.svg';
+    return almada_img($file);
+}
+
 function almada_post_card($post_id = null) {
     $post_id = $post_id ? $post_id : get_the_ID();
     $cats = get_the_category($post_id);
     $cat  = $cats ? $cats[0]->name : 'Artículo';
     ?>
 <a class="post-card reveal" href="<?php echo esc_url(get_permalink($post_id)); ?>" data-category="<?php echo esc_attr($cat); ?>">
+  <div class="post-thumb"><img src="<?php echo almada_post_art($post_id); ?>" alt="" width="600" height="400" loading="lazy"></div>
   <div class="post-top"><span class="tag"><?php echo esc_html($cat); ?></span><time datetime="<?php echo esc_attr(get_the_date('c', $post_id)); ?>"><?php echo esc_html(get_the_date('j \d\e F \d\e Y', $post_id)); ?></time></div>
   <div class="post-body"><h3><?php echo esc_html(get_the_title($post_id)); ?></h3><p><?php echo esc_html(wp_trim_words(get_the_excerpt($post_id), 28)); ?></p><span class="more">Leer artículo</span></div>
 </a>

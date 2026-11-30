@@ -5,6 +5,7 @@ $areas = almada_areas();
 $latest = new WP_Query(array('posts_per_page' => 3, 'ignore_sticky_posts' => true, 'post_status' => 'publish'));
 ?>
 <section class="hero">
+  <div class="hero-art" aria-hidden="true"><img src="<?php echo almada_img('fachada.svg'); ?>" alt="" width="800" height="560"></div>
   <div class="wrap hero-grid">
     <div>
       <p class="kicker">Abogado en la Ciudad de Buenos Aires</p>
@@ -35,12 +36,12 @@ $latest = new WP_Query(array('posts_per_page' => 3, 'ignore_sticky_posts' => tru
     </div>
     <div class="index-note">
       <p>¿No ves tu caso? Contame lo que pasó.</p>
-      <a class="btn btn-navy" href="<?php echo almada_url('contacto/'); ?>">Hacer una consulta</a>
+      <a class="btn btn-slate" href="<?php echo almada_url('contacto/'); ?>">Hacer una consulta</a>
     </div>
   </div>
 </section>
 
-<section class="section alt" id="como-trabajo">
+<section class="section band-slate" id="como-trabajo">
   <div class="wrap">
     <div class="section-head reveal">
       <h2>Un camino claro, desde la primera consulta</h2>
@@ -53,9 +54,9 @@ $latest = new WP_Query(array('posts_per_page' => 3, 'ignore_sticky_posts' => tru
   </div>
 </section>
 
-<section class="section" id="sobre-mi">
+<section class="section alt" id="sobre-mi">
   <div class="wrap about-grid">
-    <div class="about-mark reveal"><img src="<?php echo almada_img('monograma-blanco.png'); ?>" alt="" width="785" height="735" loading="lazy"></div>
+    <div class="about-art reveal"><img src="<?php echo almada_img('balanza.svg'); ?>" alt="Ilustración de una balanza de la justicia" width="600" height="720" loading="lazy"></div>
     <div class="reveal">
       <h2>Abogado con ejercicio en la Ciudad de Buenos Aires</h2>
       <p>Soy Adalberto Almada. Me dedico al derecho laboral y al derecho de la salud, acompañando a personas que atraviesan accidentes de trabajo, enfermedades profesionales, rechazos de la ART y negativas de cobertura médica.</p>
@@ -64,12 +65,12 @@ $latest = new WP_Query(array('posts_per_page' => 3, 'ignore_sticky_posts' => tru
         <li>Explicación clara de cada paso y de los plazos</li>
         <li>Enfoque en soluciones rápidas cuando hay urgencia</li>
       </ul>
-      <a class="btn btn-navy" href="<?php echo almada_url('sobre-mi/'); ?>">Conocé más</a>
+      <a class="btn btn-slate" href="<?php echo almada_url('sobre-mi/'); ?>">Conocé más</a>
     </div>
   </div>
 </section>
 
-<section class="section alt" id="blog">
+<section class="section" id="blog">
   <div class="wrap">
     <div class="section-head reveal">
       <h2>Información útil sobre tus derechos</h2>
