@@ -4,7 +4,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('ALMADA_VERSION', '1.1.0');
+define('ALMADA_VERSION', '1.1.1');
 define('ALMADA_NAME', 'Adalberto Almada');
 define('ALMADA_WA', '5491148702560');
 define('ALMADA_PHONE', '+54 9 11 4870-2560');

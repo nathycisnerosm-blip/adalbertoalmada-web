@@ -79,6 +79,20 @@ add_filter('pre_get_document_title', function ($title) {
     return $m ? $m['title'] : $title;
 }, 20);
 
+// Con All in One SEO activo, se le entregan los títulos y descripciones del tema
+add_filter('aioseo_title', function ($t) { $m = almada_seo_meta(); return $m ? $m['title'] : $t; });
+add_filter('aioseo_description', function ($d) { $m = almada_seo_meta(); return $m ? $m['desc'] : $d; });
+add_filter('aioseo_facebook_tags', function ($tags) {
+    $m = almada_seo_meta();
+    if ($m && is_array($tags)) { $tags['og:title'] = $m['title']; $tags['og:description'] = $m['desc']; }
+    return $tags;
+});
+add_filter('aioseo_twitter_tags', function ($tags) {
+    $m = almada_seo_meta();
+    if ($m && is_array($tags)) { $tags['twitter:title'] = $m['title']; $tags['twitter:description'] = $m['desc']; }
+    return $tags;
+});
+
 // Descripción, Open Graph y Twitter
 add_action('wp_head', function () {
     if (almada_has_seo_plugin()) return;
@@ -101,7 +115,7 @@ add_action('wp_head', function () {
 
 // Datos estructurados: especialidades (Service + FAQ + migas) y artículos
 add_action('wp_head', function () {
-    if (almada_has_seo_plugin()) return;
+    $plugin = almada_has_seo_plugin();
     $graph = array();
     $area = almada_current_area();
     if ($area) {
@@ -119,12 +133,12 @@ add_action('wp_head', function () {
             $faq[] = array('@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => array('@type' => 'Answer', 'text' => $f[1]));
         }
         $graph[] = array('@type' => 'FAQPage', 'mainEntity' => $faq);
-        $graph[] = array('@type' => 'BreadcrumbList', 'itemListElement' => array(
+        if (!$plugin) $graph[] = array('@type' => 'BreadcrumbList', 'itemListElement' => array(
             array('@type' => 'ListItem', 'position' => 1, 'name' => 'Inicio', 'item' => home_url('/')),
             array('@type' => 'ListItem', 'position' => 2, 'name' => 'Áreas de práctica', 'item' => almada_url('areas/')),
             array('@type' => 'ListItem', 'position' => 3, 'name' => $area['title'], 'item' => almada_area_url($area)),
         ));
-    } elseif (is_singular('post')) {
+    } elseif (!$plugin && is_singular('post')) {
         $graph[] = array(
             '@type' => 'Article',
             'headline' => get_the_title(),
