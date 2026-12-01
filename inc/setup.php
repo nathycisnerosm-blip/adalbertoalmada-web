@@ -10,8 +10,9 @@ function almada_run_setup() {
     if (get_transient('almada_setup_lock')) return;
     set_transient('almada_setup_lock', 1, 120);
 
-    update_option('blogname', 'Adalberto Almada — Abogado');
-    update_option('blogdescription', 'Derecho laboral, ART, accidentes de trabajo, enfermedades profesionales y amparos de salud en la Ciudad de Buenos Aires');
+    $first = !get_option('almada_setup_version');
+    if ($first) update_option('blogname', 'Adalberto Almada — Abogado');
+    if ($first) update_option('blogdescription', 'Derecho laboral, ART, accidentes de trabajo, enfermedades profesionales y amparos de salud en la Ciudad de Buenos Aires');
 
     // Enlaces permanentes con el título de la página
     global $wp_rewrite;
@@ -48,7 +49,24 @@ function almada_run_setup() {
         )));
         if (!is_wp_error($id) && $id) $ids[$slug] = (int) $id;
     }
-    if (isset($ids['inicio'], $ids['blog'])) {
+    // Una página por cada especialidad, dentro de "Áreas de práctica"
+    if (isset($ids['areas'])) {
+        foreach (almada_areas() as $a) {
+            if (get_page_by_path('areas/' . $a['slug'])) continue;
+            wp_insert_post(wp_slash(array(
+                'post_title'     => $a['title'],
+                'post_name'      => $a['slug'],
+                'post_content'   => $a['intro'],
+                'post_status'    => 'publish',
+                'post_type'      => 'page',
+                'post_parent'    => $ids['areas'],
+                'post_author'    => $author,
+                'comment_status' => 'closed',
+                'ping_status'    => 'closed',
+            )));
+        }
+    }
+    if ($first && isset($ids['inicio'], $ids['blog'])) {
         update_option('show_on_front', 'page');
         update_option('page_on_front', $ids['inicio']);
         update_option('page_for_posts', $ids['blog']);
@@ -70,7 +88,7 @@ function almada_run_setup() {
             'post_name'    => $s['slug'],
             'post_content' => $s['content'],
             'post_excerpt' => $s['excerpt'],
-            'post_status'  => 'publish',
+            'post_status'  => isset($s['status']) ? $s['status'] : 'publish',
             'post_type'    => 'post',
             'post_author'  => $author,
             'post_date'    => $s['date'],
@@ -93,7 +111,7 @@ function almada_run_setup() {
 add_action('after_switch_theme', 'almada_run_setup');
 // Respaldo: si el tema se activó por otra vía (línea de comandos, API), se completa en la primera carga.
 add_action('init', function () {
-    if (get_stylesheet() === 'adalberto-almada' && get_option('almada_setup_version') !== ALMADA_VERSION) {
+    if (strpos(get_stylesheet(), 'adalberto-almada') === 0 && get_option('almada_setup_version') !== ALMADA_VERSION) {
         almada_run_setup();
     }
 }, 99);

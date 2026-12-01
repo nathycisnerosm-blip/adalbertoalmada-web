@@ -8,7 +8,7 @@ almada_page_head('Áreas de práctica', 'Ejercicio profesional dedicado al derec
     <article class="area reveal" id="<?php echo esc_attr($a['id']); ?>">
       <div>
         <div class="icon"><?php echo almada_icon($a['icon']); ?></div>
-        <h2><?php echo esc_html($a['title']); ?></h2>
+        <h2><a href="<?php echo almada_area_url($a); ?>"><?php echo esc_html($a['title']); ?></a></h2>
       </div>
       <div>
         <p class="intro"><?php echo esc_html($a['intro']); ?></p>
@@ -16,7 +16,8 @@ almada_page_head('Áreas de práctica', 'Ejercicio profesional dedicado al derec
         <ul class="checks">
           <?php foreach ($a['items'] as $item) : ?><li><?php echo esc_html($item); ?></li><?php endforeach; ?>
         </ul>
-        <a class="btn btn-outline" href="<?php echo almada_wa('Hola Dr. Almada, quiero consultar sobre: ' . $a['title']); ?>" target="_blank" rel="noopener">Consultar sobre este tema</a>
+        <a class="btn btn-slate" href="<?php echo almada_area_url($a); ?>">Ver más sobre este tema</a>
+        <a class="btn btn-outline-slate" href="<?php echo almada_wa('Hola Dr. Almada, quiero consultar sobre: ' . $a['title']); ?>" target="_blank" rel="noopener">Consultar sobre este tema</a>
       </div>
     </article>
   <?php endforeach; ?>

@@ -27,7 +27,7 @@ $latest = new WP_Query(array('posts_per_page' => 3, 'ignore_sticky_posts' => tru
     </div>
     <div class="index">
       <?php foreach ($areas as $a) : ?>
-        <a class="index-row" href="<?php echo almada_url('areas/#' . $a['id']); ?>">
+        <a class="index-row" href="<?php echo almada_area_url($a); ?>">
           <h3><?php echo esc_html($a['title']); ?></h3>
           <p><?php echo esc_html($a['short']); ?></p>
           <span class="go">Ver detalle</span>

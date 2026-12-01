@@ -4,7 +4,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('ALMADA_VERSION', '1.0.3');
+define('ALMADA_VERSION', '1.1.0');
 define('ALMADA_NAME', 'Adalberto Almada');
 define('ALMADA_WA', '5491148702560');
 define('ALMADA_PHONE', '+54 9 11 4870-2560');
@@ -12,6 +12,7 @@ define('ALMADA_MAIL', 'Adalberto.almada@gmail.com');
 define('ALMADA_LINKEDIN', 'https://www.linkedin.com/in/orlandoaa');
 
 require_once get_template_directory() . '/inc/helpers.php';
+require_once get_template_directory() . '/inc/seo.php';
 require_once get_template_directory() . '/inc/setup.php';
 
 add_action('after_setup_theme', function () {
@@ -58,17 +59,6 @@ add_action('wp_head', function () {
     );
     echo '<script type="application/ld+json">' . wp_json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "</script>\n";
 }, 6);
-
-// Descripción por defecto para páginas sin plugin de SEO
-add_action('wp_head', function () {
-    if (defined('AIOSEO_VERSION') || class_exists('AIOSEO\\Plugin\\AIOSEO')) return;
-    $desc = '';
-    if (is_singular()) {
-        $desc = has_excerpt() ? get_the_excerpt() : '';
-    }
-    if (!$desc) $desc = get_bloginfo('description');
-    echo '<meta name="description" content="' . esc_attr(wp_strip_all_tags($desc)) . '">' . "\n";
-}, 7);
 
 // Quita la barra de "Emoji" y otras cargas innecesarias en el front
 remove_action('wp_head', 'print_emoji_detection_script', 7);
