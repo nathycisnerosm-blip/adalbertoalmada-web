@@ -68,7 +68,9 @@ function almada_seo_meta() {
     }
     if (is_singular('post')) {
         $desc = has_excerpt() ? get_the_excerpt() : wp_trim_words(wp_strip_all_tags(get_the_content()), 28);
-        return array('title' => get_the_title() . $brand, 'desc' => wp_strip_all_tags($desc), 'type' => 'article');
+        // Título SEO propio del artículo, si tiene uno; si no, el título completo
+        $seo = get_post_meta(get_queried_object_id(), '_almada_seo_title', true);
+        return array('title' => ($seo ? $seo : get_the_title()) . $brand, 'desc' => wp_strip_all_tags($desc), 'type' => 'article');
     }
     return null;
 }

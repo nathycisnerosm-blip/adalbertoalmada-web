@@ -85,6 +85,7 @@ function almada_post_art($post_id = null) {
     if (strpos($slug, 'art') === 0)              $file = 'art-casco.svg';
     elseif (strpos($slug, 'enfermedad') === 0)   $file = 'art-documento.svg';
     elseif (strpos($slug, 'salud') === 0)        $file = 'art-salud.svg';
+    elseif (strpos($slug, 'derecho-digital') === 0) $file = 'art-digital.svg';
     return almada_img($file);
 }
 
