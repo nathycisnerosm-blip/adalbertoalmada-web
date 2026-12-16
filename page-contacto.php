@@ -14,7 +14,7 @@ almada_page_head('Contacto', 'Contame tu situación y coordinamos una consulta.'
       <li><span class="ic"><?php echo almada_icon('in'); ?></span><div><small>LinkedIn</small><a href="<?php echo esc_url(ALMADA_LINKEDIN); ?>" target="_blank" rel="noopener">Ver perfil profesional</a></div></li>
     </ul>
   </div>
-  <form class="form reveal" id="contact-form" novalidate>
+  <form class="form reveal" id="contact-form" novalidate toolname="enviar_consulta" tooldescription="Arma una consulta para el Dr. Adalberto Almada, abogado laboral y de salud en CABA, y la abre en WhatsApp para que la persona la revise y la envíe. No guarda datos en el sitio.">
     <div class="row">
       <div class="field"><label for="nombre">Nombre y apellido</label><input id="nombre" name="nombre" type="text" autocomplete="name" required></div>
       <div class="field"><label for="telefono">Teléfono</label><input id="telefono" name="telefono" type="tel" autocomplete="tel"></div>

@@ -27,6 +27,7 @@
     </div>
     <div class="legal">
       <p>La información publicada en este sitio es de carácter general y no constituye asesoramiento legal. Cada caso requiere un análisis particular.</p>
+      <p class="legal-links"><a href="<?php echo almada_url('sobre-mi/'); ?>" rel="author" title="About">Acerca de mí</a> · <a href="<?php echo almada_url('contacto/'); ?>" title="Contact">Contacto</a> · <a href="<?php echo almada_url('terminos-y-condiciones/'); ?>" rel="terms-of-service" title="Terms">Términos y condiciones</a></p>
       <p>© <?php echo esc_html(date_i18n('Y')); ?> <?php echo esc_html(ALMADA_NAME); ?> — Abogado</p>
     </div>
   </div>

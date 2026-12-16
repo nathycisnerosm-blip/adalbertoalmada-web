@@ -83,4 +83,86 @@
   // Año del pie
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
+
+  // WebMCP: herramientas para agentes que operan dentro del navegador
+  var mc = navigator.modelContext;
+  if (mc && typeof mc.registerTool === 'function') {
+    var cfg = window.ALMADA_AGENT || {};
+    var endpoint = cfg.mcp || '/wp-json/almada/v1/mcp';
+    var rpcId = 0;
+    function asText(v) { return { content: [{ type: 'text', text: typeof v === 'string' ? v : JSON.stringify(v, null, 2) }] }; }
+    function callServer(name, args) {
+      return fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json, text/event-stream' },
+        body: JSON.stringify({ jsonrpc: '2.0', id: ++rpcId, method: 'tools/call', params: { name: name, arguments: args || {} } })
+      }).then(function (r) { return r.json(); }).then(function (j) {
+        if (j.error) throw new Error(j.error.message);
+        return j.result;
+      });
+    }
+    var readOnly = { readOnlyHint: true };
+    var tools = [
+      {
+        name: 'get_contact_info',
+        description: 'Datos de contacto de Adalberto Almada, abogado laboral y de salud en CABA: WhatsApp, teléfono, correo, LinkedIn y zona de atención.',
+        inputSchema: { type: 'object', properties: {} },
+        annotations: readOnly,
+        execute: function () { return callServer('get_contact_info'); }
+      },
+      {
+        name: 'list_practice_areas',
+        description: 'Lista las áreas de práctica del estudio (laboral, ART, enfermedades profesionales, salud, amparos, derecho digital) con un resumen y la URL de cada una.',
+        inputSchema: { type: 'object', properties: {} },
+        annotations: readOnly,
+        execute: function () { return callServer('list_practice_areas'); }
+      },
+      {
+        name: 'search_articles',
+        description: 'Busca artículos del blog por palabra clave, en español. Sin consulta devuelve los más recientes.',
+        inputSchema: { type: 'object', properties: { query: { type: 'string', description: 'Palabras a buscar, por ejemplo "ART" o "amparo".' }, limit: { type: 'integer', minimum: 1, maximum: 20 } } },
+        annotations: readOnly,
+        execute: function (args) { return callServer('search_articles', args); }
+      },
+      {
+        name: 'get_page_markdown',
+        description: 'Devuelve en Markdown el contenido de una página o artículo de este sitio, a partir de su URL o su ruta.',
+        inputSchema: { type: 'object', properties: { url: { type: 'string', description: 'URL o ruta dentro del sitio, por ejemplo "/areas/derecho-laboral/".' } }, required: ['url'] },
+        annotations: readOnly,
+        execute: function (args) { return callServer('get_page_markdown', args); }
+      },
+      {
+        name: 'prepare_consultation_message',
+        description: 'Arma un mensaje de consulta para el Dr. Almada y devuelve el enlace de WhatsApp o de correo para que la persona lo revise y lo envíe ella misma. No envía nada.',
+        inputSchema: {
+          type: 'object',
+          properties: {
+            nombre: { type: 'string', description: 'Nombre y apellido de quien consulta.' },
+            telefono: { type: 'string', description: 'Teléfono de contacto (opcional).' },
+            tema: { type: 'string', enum: ['Derecho laboral', 'ART y accidentes de trabajo', 'Enfermedades profesionales', 'Salud (obra social / prepaga)', 'Amparo', 'Derecho digital y privacidad', 'Otro'] },
+            mensaje: { type: 'string', description: 'Breve descripción de lo ocurrido, sin datos médicos sensibles.' },
+            canal: { type: 'string', enum: ['whatsapp', 'email'], description: 'Por dónde enviarlo. Por defecto, WhatsApp.' }
+          },
+          required: ['nombre', 'mensaje']
+        },
+        annotations: readOnly,
+        execute: function (a) {
+          a = a || {};
+          var lines = ['Hola Dr. Almada, quiero hacer una consulta.'];
+          if (a.nombre) lines.push('Nombre: ' + a.nombre);
+          if (a.telefono) lines.push('Teléfono: ' + a.telefono);
+          if (a.tema) lines.push('Tema: ' + a.tema);
+          if (a.mensaje) lines.push('', a.mensaje);
+          var text = lines.join('\n');
+          var link = a.canal === 'email'
+            ? 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Consulta' + (a.tema ? ' – ' + a.tema : '') + (a.nombre ? ' – ' + a.nombre : '')) + '&body=' + encodeURIComponent(text)
+            : 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text);
+          return asText({ mensaje: text, enlace: link, nota: 'Abrí el enlace para revisar y enviar el mensaje.' });
+        }
+      }
+    ];
+    tools.forEach(function (t) {
+      try { mc.registerTool(t); } catch (err) { if (window.console) console.warn('WebMCP: no se pudo registrar ' + t.name, err); }
+    });
+  }
 })();

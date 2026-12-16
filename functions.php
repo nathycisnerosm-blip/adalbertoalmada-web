@@ -14,6 +14,7 @@ define('ALMADA_LINKEDIN', 'https://www.linkedin.com/in/orlandoaa');
 require_once get_template_directory() . '/inc/helpers.php';
 require_once get_template_directory() . '/inc/seo.php';
 require_once get_template_directory() . '/inc/setup.php';
+require_once get_template_directory() . '/inc/agent.php';
 
 add_action('after_setup_theme', function () {
     add_theme_support('title-tag');
@@ -30,7 +31,7 @@ add_action('wp_enqueue_scripts', function () {
         null
     );
     wp_enqueue_style('almada-main', get_theme_file_uri('assets/css/main.css'), array('almada-fonts'), ALMADA_VERSION);
-    wp_enqueue_script('almada-main', get_theme_file_uri('assets/js/main.js'), array(), ALMADA_VERSION, array('in_footer' => true, 'strategy' => 'defer'));
+    wp_enqueue_script('almada-main', get_theme_file_uri('assets/js/main.js'), array(), ALMADA_VERSION . '-agent1', array('in_footer' => true, 'strategy' => 'defer'));
 });
 
 // Íconos del sitio si no hay un "icono del sitio" configurado en WordPress
