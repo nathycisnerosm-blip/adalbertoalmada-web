@@ -54,11 +54,31 @@ add_action('wp_head', function () {
         'email'     => ALMADA_MAIL,
         'areaServed' => 'Ciudad Autónoma de Buenos Aires',
         'address'   => array('@type' => 'PostalAddress', 'addressLocality' => 'Ciudad Autónoma de Buenos Aires', 'addressCountry' => 'AR'),
-        'knowsAbout' => array('Derecho laboral', 'Derecho de la salud', 'Amparos', 'ART', 'Accidentes de trabajo', 'Enfermedades profesionales'),
+        'knowsAbout' => array('Derecho laboral', 'Derecho de la salud', 'Amparos', 'ART', 'Accidentes de trabajo', 'Enfermedades profesionales', 'Derecho digital', 'Privacidad', 'Protección de datos personales'),
         'sameAs'    => array(ALMADA_LINKEDIN),
     );
     echo '<script type="application/ld+json">' . wp_json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "</script>\n";
 }, 6);
+
+// Crea una sola vez la página de detalle de "Derecho Digital" dentro de "Áreas de práctica"
+add_action('init', function () {
+    if (get_option('almada_page_digital')) return;
+    $parent = get_page_by_path('areas');
+    if (!$parent) return;
+    if (!get_page_by_path('areas/derecho-digital')) {
+        $id = wp_insert_post(wp_slash(array(
+            'post_title'     => 'Derecho Digital, Privacidad y Nuevas Tecnologías',
+            'post_name'      => 'derecho-digital',
+            'post_status'    => 'publish',
+            'post_type'      => 'page',
+            'post_parent'    => (int) $parent->ID,
+            'comment_status' => 'closed',
+            'ping_status'    => 'closed',
+        )));
+        if (is_wp_error($id) || !$id) return;
+    }
+    update_option('almada_page_digital', 1);
+}, 100);
 
 // Quita la barra de "Emoji" y otras cargas innecesarias en el front
 remove_action('wp_head', 'print_emoji_detection_script', 7);

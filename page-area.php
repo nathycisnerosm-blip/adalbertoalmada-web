@@ -31,6 +31,7 @@ $related = new WP_Query(array(
       <?php foreach ($a['items'] as $item) : ?><li><?php echo esc_html($item); ?></li><?php endforeach; ?>
     </ul>
 
+    <?php if (!empty($a['faq'])) : ?>
     <h2>Preguntas frecuentes</h2>
     <div class="faq">
       <?php foreach ($a['faq'] as $f) : ?>
@@ -40,6 +41,7 @@ $related = new WP_Query(array(
         </details>
       <?php endforeach; ?>
     </div>
+    <?php endif; ?>
     <p class="note">Esta información es general y no reemplaza el asesoramiento legal sobre tu caso particular.</p>
   </article>
 

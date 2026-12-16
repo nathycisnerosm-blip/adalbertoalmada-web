@@ -132,7 +132,7 @@ add_action('wp_head', function () {
         foreach ($area['faq'] as $f) {
             $faq[] = array('@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => array('@type' => 'Answer', 'text' => $f[1]));
         }
-        $graph[] = array('@type' => 'FAQPage', 'mainEntity' => $faq);
+        if ($faq) $graph[] = array('@type' => 'FAQPage', 'mainEntity' => $faq);
         if (!$plugin) $graph[] = array('@type' => 'BreadcrumbList', 'itemListElement' => array(
             array('@type' => 'ListItem', 'position' => 1, 'name' => 'Inicio', 'item' => home_url('/')),
             array('@type' => 'ListItem', 'position' => 2, 'name' => 'Áreas de práctica', 'item' => almada_url('areas/')),

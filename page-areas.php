@@ -1,7 +1,7 @@
 <?php
 if (!defined('ABSPATH')) exit;
 get_header();
-almada_page_head('Áreas de práctica', 'Ejercicio profesional dedicado al derecho laboral y al derecho de la salud.', '<a href="' . almada_url('/') . '">Inicio</a> / Áreas de práctica');
+almada_page_head('Áreas de práctica', 'Ejercicio profesional dedicado al derecho laboral, al derecho de la salud y al derecho digital.', '<a href="' . almada_url('/') . '">Inicio</a> / Áreas de práctica');
 ?>
 <section class="section"><div class="wrap">
   <?php foreach (almada_areas() as $a) : ?>

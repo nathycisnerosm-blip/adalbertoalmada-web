@@ -268,6 +268,40 @@ return json_decode(<<<'JSON'
     "Escribime por WhatsApp con la indicación médica y la negativa, y te digo qué opciones hay y qué falta reunir."
    ]
   ]
+ },
+ {
+  "id": "digital",
+  "icon": "digital",
+  "title": "Derecho Digital, Privacidad y Nuevas Tecnologías",
+  "short": "Asesoramiento jurídico en protección de datos personales, privacidad y defensa de los derechos fundamentales en entornos digitales.",
+  "intro": "Asesoramiento jurídico en protección de datos personales, privacidad y defensa de los derechos fundamentales en entornos digitales.",
+  "items": [
+   "Protección de datos personales",
+   "Privacidad y derechos fundamentales en entornos digitales",
+   "Intimidad del trabajador frente a las nuevas tecnologías",
+   "Sistemas de vigilancia y control empresarial",
+   "Inteligencia artificial y tratamiento automatizado de datos"
+  ],
+  "slug": "derecho-digital",
+  "cat": "derecho-digital",
+  "seo_title": "Derecho digital y privacidad | Adalberto Almada",
+  "seo_desc": "Asesoramiento jurídico en protección de datos personales, privacidad y derechos fundamentales en entornos digitales.",
+  "h1": "Derecho Digital, Privacidad y Nuevas Tecnologías",
+  "sections": [
+   [
+    "Privacidad en el trabajo",
+    [
+     "Especial atención a la protección de la intimidad del trabajador frente a las nuevas tecnologías, los sistemas de vigilancia y control empresarial, la inteligencia artificial y el tratamiento automatizado de datos."
+    ]
+   ],
+   [
+    "Frente a los nuevos desafíos",
+    [
+     "Defensa de la dignidad, la libertad y la privacidad frente a los nuevos desafíos tecnológicos."
+    ]
+   ]
+  ],
+  "faq": []
  }
 ]
 JSON

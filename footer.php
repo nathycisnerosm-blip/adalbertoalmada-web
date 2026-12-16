@@ -5,7 +5,7 @@
     <div class="foot-grid">
       <div class="foot-brand">
         <img src="<?php echo almada_img('logo-blanco.png'); ?>" alt="<?php echo esc_attr(ALMADA_NAME); ?>, Abogado" width="150" height="154" loading="lazy">
-        <p>Derecho laboral y de la salud: accidentes de trabajo, ART, enfermedades profesionales y amparos.</p>
+        <p>Derecho laboral y de la salud: accidentes de trabajo, ART, enfermedades profesionales y amparos. Derecho digital y privacidad.</p>
       </div>
       <div>
         <h4>Sitio</h4>

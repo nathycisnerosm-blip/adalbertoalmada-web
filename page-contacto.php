@@ -23,7 +23,7 @@ almada_page_head('Contacto', 'Contame tu situación y coordinamos una consulta.'
       <select id="tema" name="tema">
         <option value="">Seleccioná una opción</option>
         <option>Derecho laboral</option><option>ART y accidentes de trabajo</option><option>Enfermedades profesionales</option>
-        <option>Salud (obra social / prepaga)</option><option>Amparo</option><option>Otro</option>
+        <option>Salud (obra social / prepaga)</option><option>Amparo</option><option>Derecho digital y privacidad</option><option>Otro</option>
       </select></div>
     <div class="field"><label for="mensaje">Contanos brevemente qué ocurrió</label><textarea id="mensaje" name="mensaje" required></textarea></div>
     <div class="actions">

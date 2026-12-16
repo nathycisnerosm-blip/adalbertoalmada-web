@@ -14,6 +14,7 @@ almada_page_head('Sobre mí', 'Abogado con ejercicio en la Ciudad Autónoma de B
       <li>Derecho laboral y de la seguridad social</li>
       <li>ART, accidentes de trabajo y enfermedades profesionales</li>
       <li>Derecho de la salud y amparos</li>
+      <li>Derecho digital, privacidad y protección de datos personales</li>
     </ul>
     <div class="hero-actions" style="margin-top:0">
       <a class="btn btn-slate" href="<?php echo almada_url('contacto/'); ?>">Contactarme</a>
